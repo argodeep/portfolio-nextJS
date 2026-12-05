@@ -5,20 +5,48 @@ import type { AboutProps, HeroProps } from "@types";
 
 type Props = AboutProps & Pick<HeroProps, "name">;
 
-const { description, image, name } = Astro.props;
+const { description, image, secondaryImage, name } = Astro.props;
+
+// The config uses an indented template literal; strip the indentation so
+// `whitespace-pre-line` renders clean paragraph breaks.
+const text = description.trim().replace(/\n[ \t]+/g, "\n");
+
 ---
 
-<Section text="More About Me" href="about">
-  <div class="flex flex-col items-center gap-12 md:flex-row md:gap-8">
-    <p class="w-auto text-base text-neutral md:pr-5">{description}</p>
-    <div class="h-80 w-64 shrink-0 rotate-[5deg] bg-white p-4 md:rotate-[7deg]">
-      <Image
-        class="object-cover"
-        src={image}
-        width="260"
-        height="260"
-        alt={name}
-      />
+<Section text="Let's Build Something That Matters" href="about">
+  <div class="flex flex-col gap-10">
+    <p class="whitespace-pre-line text-base text-neutral">{text}</p>
+    <div class="mx-auto grid w-full max-w-xl grid-cols-2 items-start gap-4">
+      <div class="overflow-hidden rounded-2xl border border-line bg-surface p-2">
+        <Image
+          class="aspect-[3/4] w-full rounded-xl object-cover"
+          src={image}
+          width="520"
+          height="693"
+          alt={name}
+        />
+      </div>
+      {
+        secondaryImage && (
+          <figure class="overflow-hidden rounded-2xl border border-line bg-surface p-2">
+            <img
+              src={secondaryImage.src}
+              alt={secondaryImage.alt}
+              width="750"
+              height="1000"
+              loading="lazy"
+              class="aspect-[3/4] w-full rounded-xl object-cover"
+            />
+          </figure>
+        )
+      }
+      {
+        secondaryImage?.caption && (
+          <p class="col-span-2 text-center font-mono text-xs text-neutral">
+            {secondaryImage.caption}
+          </p>
+        )
+      }
     </div>
   </div>
 </Section>

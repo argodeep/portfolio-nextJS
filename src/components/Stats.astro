@@ -1,0 +1,67 @@
+---
+// Build-time GitHub lookup with a static fallback, so the build never fails offline.
+let stars = 30;
+let repos = 13;
+try {
+  const res = await fetch(
+    "https://api.github.com/users/argodeep/repos?per_page=100",
+    { signal: AbortSignal.timeout(4000) },
+  );
+  if (res.ok) {
+    const data = (await res.json()) as { fork: boolean; stargazers_count: number }[];
+    const own = data.filter((r) => !r.fork);
+    stars = own.reduce((sum, r) => sum + r.stargazers_count, 0);
+    repos = data.length;
+  }
+} catch {
+  /* keep fallback values */
+}
+
+const stats = [
+  { value: 7, suffix: "+", label: "years shipping products end to end" },
+  { value: 100, suffix: "K+", label: "survey users served reliably" },
+  { value: 1000, suffix: "+", label: "files migrated in a 3-month sprint" },
+  { value: 5, suffix: "K+", label: "engineers following the journey on LinkedIn" },
+  { value: stars, suffix: "★", label: `open-source stars across ${repos} public repos` },
+];
+---
+
+<section class="reveal py-10 md:py-14" aria-label="By the numbers">
+  <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-5">
+    {
+      stats.map(({ value, suffix, label }) => (
+        <div class="bg-surface p-5 md:p-6">
+          <dt class="font-mono text-3xl font-semibold tracking-tighter text-white md:text-4xl">
+            <span data-count={value}>{value}</span>{suffix}
+          </dt>
+          <dd class="mt-2 text-xs leading-snug text-neutral">{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<script>
+  // Count up each number once, when it scrolls into view
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const end = Number(el.dataset.count);
+        if (reduce) return;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / 1400, 1);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+</script>

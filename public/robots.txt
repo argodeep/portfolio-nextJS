@@ -3,4 +3,4 @@ Allow: /
 Disallow: /.astro/
 Disallow: /.git/
 
-Sitemap: https://arghyadeep.dev/sitemap.xml
+Sitemap: https://arghyadeep.com/sitemap.xml

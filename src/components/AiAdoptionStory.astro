@@ -1,43 +1,232 @@
 ---
 import Section from "./Section.astro";
+import AiLogo from "./AiLogo.astro";
 import type { AiAdoptionStoryProps } from "@types";
 
 type Props = AiAdoptionStoryProps;
 
-const { title, subtitle, description, metrics, details } = Astro.props;
+const {
+  title,
+  eyebrow,
+  headline,
+  highlight,
+  paragraphs,
+  tools,
+  toolStats,
+  efficiency,
+  principles,
+  details,
+} = Astro.props;
+
+// Stats can belong to a tool that has no card in the stack, so keep a fallback name.
+const fallbackNames: Record<string, string> = { claude: "Claude Code", cursor: "Cursor", grok: "Grok" };
+const toolName = (id: string) => tools.find((t) => t.id === id)?.name ?? fallbackNames[id] ?? id;
+const fmt = (n: number) => n.toLocaleString("en-US");
 ---
 
 <Section text={title} href="ai-adoption">
-  <div class="space-y-8">
-    {subtitle && (
-      <p class="text-lg font-medium text-primary">{subtitle}</p>
-    )}
-    
-    <p class="whitespace-pre-wrap text-base text-neutral leading-relaxed md:text-lg">
-      {description}
-    </p>
-
-    <div class="overflow-x-auto">
-      <table class="w-full">
-        <tbody>
-          {
-            metrics.map(({ label, value }) => (
-              <tr class="border-b border-neutral/20">
-                <td class="py-4 pr-6 text-base font-medium text-neutral">
-                  {label}
-                </td>
-                <td class="py-4 text-right text-2xl font-bold text-primary">
-                  {value}
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+  <div class="ai-story space-y-12">
+    {/* Hero */}
+    <div class="ai-hero relative overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
+      <div class="ai-aurora" aria-hidden="true"></div>
+      <p class="relative mb-4 font-mono text-xs uppercase tracking-widest text-neutral">
+        {eyebrow}
+      </p>
+      <h3 class="relative font-sans text-2xl font-semibold leading-tight tracking-tighter text-white md:text-4xl">
+        {headline}
+      </h3>
+      <p class="relative mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-black/30 px-4 py-2 text-sm font-medium text-white">
+        <span class="ai-pulse" aria-hidden="true"></span>
+        {highlight}
+      </p>
     </div>
 
-    <p class="text-base text-neutral leading-relaxed italic">
+    {/* Story */}
+    <div class="space-y-5">
+      {
+        paragraphs.map((p) => (
+          <p class="text-base leading-relaxed text-neutral md:text-lg">{p}</p>
+        ))
+      }
+    </div>
+
+    {/* Tool stack */}
+    <div>
+      <p class="mb-4 font-mono text-xs uppercase tracking-widest text-neutral">The stack</p>
+      <div class="ai-stack relative overflow-hidden rounded-3xl border border-line p-4 md:p-6">
+        <div class="ai-stack-grid" aria-hidden="true"></div>
+        <div class="ai-stack-glow" aria-hidden="true"></div>
+        <div class={`relative z-10 grid gap-4 ${tools.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        {
+          tools.map(({ id, name, role, href }) => (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`ai-tool ai-tool-${id} group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-5`}
+            >
+              <div class="flex items-center justify-between">
+                <span class="ai-tool-badge flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-black/20">
+                  <AiLogo name={id} class="h-6 w-6" />
+                </span>
+                <span
+                  class="font-mono text-sm text-neutral transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              </div>
+              <div>
+                <h4 class="font-sans text-lg font-semibold tracking-tighter text-white">
+                  {name}
+                </h4>
+                <p class="mt-1 text-sm leading-snug text-neutral">{role}</p>
+              </div>
+            </a>
+          ))
+        }
+        </div>
+      </div>
+    </div>
+
+    {/* Numbers */}
+    <div class="space-y-8">
+      {
+        toolStats.map(({ tool, stats }) => (
+          <div>
+            <p class="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neutral">
+              <AiLogo name={tool} class="h-4 w-4" />
+              {toolName(tool)}
+            </p>
+            <div class={`grid gap-4 ${stats.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+              {stats.map(({ label, value, suffix }) => (
+                <div class="ai-stat rounded-2xl border border-line bg-surface p-5">
+                  <p class="font-mono text-3xl font-semibold tracking-tighter text-white md:text-4xl">
+                    <span data-ai-count={value}>{fmt(value)}</span>
+                    {suffix}
+                  </p>
+                  <p class="mt-2 text-sm text-neutral">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    {/* Efficiency */}
+    <div class="rounded-3xl border border-line bg-surface p-6 md:p-8">
+      <h3 class="mb-6 font-sans text-xl font-semibold tracking-tighter text-white md:text-2xl">
+        {efficiency.title}
+      </h3>
+      <div class="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+        <div class="space-y-5">
+          <div>
+            <div class="mb-2 flex items-baseline justify-between font-mono text-sm">
+              <span class="text-neutral">Before</span>
+              <span class="text-white">{efficiency.tokensBefore}</span>
+            </div>
+            <div class="h-3 overflow-hidden rounded-full bg-black/30">
+              <div class="ai-bar h-full w-full rounded-full ai-bar-before"></div>
+            </div>
+          </div>
+          <div>
+            <div class="mb-2 flex items-baseline justify-between font-mono text-sm">
+              <span class="text-neutral">Now</span>
+              <span class="text-white">{efficiency.tokensAfter}</span>
+            </div>
+            <div class="h-3 overflow-hidden rounded-full bg-black/30">
+              <div class="ai-bar h-full rounded-full ai-bar-after" style="width: 18%"></div>
+            </div>
+          </div>
+          <p class="text-sm text-neutral">{efficiency.tokensNote}</p>
+        </div>
+
+        <div class="flex flex-col items-center gap-3">
+          <div class="ai-ring" style={`--target:${efficiency.cachePercent}`}>
+            <div class="ai-ring-inner">
+              <span class="font-mono text-2xl font-semibold text-white">
+                <span data-ai-count={efficiency.cachePercent} data-ai-decimals="1">
+                  {efficiency.cachePercent.toFixed(1)}
+                </span>%
+              </span>
+            </div>
+          </div>
+          <p class="max-w-[10rem] text-center text-sm text-neutral">{efficiency.cacheNote}</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Principles */}
+    <div class="grid gap-4 md:grid-cols-3">
+      {
+        principles.map(({ title, body }, i) => (
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <span class="font-mono text-xs text-neutral">{String(i + 1).padStart(2, "0")}</span>
+            <h4 class="mt-2 font-sans text-base font-semibold tracking-tighter text-white">{title}</h4>
+            <p class="mt-2 text-sm leading-snug text-neutral">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="border-l-2 border-line pl-5 text-base italic leading-relaxed text-neutral">
       {details}
     </p>
   </div>
 </Section>
+
+<script>
+  // Cursor-tracking glow for the stack stage; CSS drift is the fallback (touch, reduced motion).
+  const stage = document.querySelector<HTMLElement>(".ai-stack");
+  if (stage && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty("--gx", `${e.clientX - r.left}px`);
+      stage.style.setProperty("--gy", `${e.clientY - r.top}px`);
+      stage.classList.add("is-tracking");
+    });
+    stage.addEventListener("pointerleave", () => stage.classList.remove("is-tracking"));
+  }
+</script>
+
+<script>
+  // Count-up for [data-ai-count]; the server-rendered value is the no-JS fallback.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll<HTMLElement>(".ai-story [data-ai-count]");
+
+  const format = (n: number, d: number) =>
+    n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  const run = (el: HTMLElement) => {
+    const target = Number(el.dataset.aiCount);
+    const d = Number(el.dataset.aiDecimals ?? 0);
+    const start = performance.now();
+    const dur = 1400;
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = format(target * eased, d);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = format(target, d);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (!reduce) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            run(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.4 },
+    );
+    els.forEach((el) => {
+      el.textContent = format(0, Number(el.dataset.aiDecimals ?? 0));
+      io.observe(el);
+    });
+  }
+</script>

@@ -9,12 +9,12 @@ interface Props {
 const { projects } = Astro.props;
 ---
 
-<Section text="Featured Projects" href="projects">
+<Section text="Things I've Built" href="projects">
   {
     projects.map(({ name, summary, linkSource }) => {
       return (
-        <div class="mb-8 rounded-2xl border border-neutral/20 bg-[#1c232d]/85 p-6 md:p-8">
-          <h3 class="mb-3 font-serif text-2xl font-medium text-primary">
+        <div class="mb-8 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-neutral/40 md:p-8">
+          <h3 class="mb-3 font-sans text-xl font-semibold tracking-tighter text-white">
             {name}
           </h3>
           <p class="mb-6 text-base text-neutral">{summary}</p>
@@ -24,7 +24,7 @@ const { projects } = Astro.props;
                 href={linkSource}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
+                class="icon-external hover:underline"
               >
                 Source
               </a>

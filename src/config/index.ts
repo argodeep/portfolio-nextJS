@@ -1,19 +1,19 @@
 import type { SiteConfig, SiteContent } from "../types";
 
 export const SITE_CONFIG: SiteConfig = {
-  title: "Arghyadeep Majumder — Senior Software Engineer & Tech Lead",
+  title: "Arghyadeep Majumder — Tech Lead",
   author: "Arghyadeep Majumder",
   description:
-    "Senior Software Engineer and Tech Lead with 7+ years of experience building and shipping products end-to-end. Leading scalable systems from microservices to React & React Native frontends for millions of users.",
+    "Tech Lead with 7+ years of experience building and shipping products end-to-end. Leading scalable systems from microservices to React & React Native frontends for millions of users.",
   lang: "en",
   siteLogo: "/arghya-small.jpg",
   navLinks: [
-    { text: "How I work", href: "#how-i-work" },
-    { text: "Work Experience", href: "#experience" },
+    { text: "How I lead", href: "#how-i-work" },
+    { text: "The Journey", href: "#experience" },
     { text: "Impact", href: "#impact" },
     { text: "Projects", href: "#projects" },
     { text: "Recognitions", href: "#recognitions" },
-    { text: "Know More", href: "#about" },
+    { text: "Let's Talk", href: "#about" },
   ],
   socialLinks: [
     { text: "X.com", href: "https://x.com/argodeep" },
@@ -21,19 +21,19 @@ export const SITE_CONFIG: SiteConfig = {
     { text: "LinkedIn", href: "https://linkedin.com/in/argodeep" },
   ],
   socialImage: "/og-image.png",
-  canonicalURL: "https://arghyadeep.dev",
+  canonicalURL: "https://arghyadeep.com",
 };
 
 export const SITE_CONTENT: SiteContent = {
   hero: {
     name: "Arghyadeep Majumder",
-    specialty: "Senior Software Engineer • Tech Lead",
+    specialty: "Tech Lead • Compass by Xoxoday",
     summary:
-      "I care about what I build — and I try to build it well.\n\nI have 7+ years of experience building and shipping products end to end in production. From microservices to React & React Native frontends — for millions of users across global enterprises and clients. Every layer, every cycle.\n\nI lead product engineering with a strong bias toward execution, system thinking, and quality. Currently building Empuls, Xoxoday's employee engagement platform — across surveys, rewards, wellness, and mobile — using AI tools as force multipliers to ship faster without compromising quality.",
+      "Great products are built by people who care about the details nobody sees.\n\nFor 7+ years I've taken ideas from a blank page to production: a pandemic-era interview platform, Empuls (employee engagement for global enterprises), and now Compass by Xoxoday, the sales incentive platform I lead as Tech Lead. The path ran from building features, to owning a platform, to owning the system, and the habits that got me here stayed the same: fix the root cause, ship every change with a tested twin, and leave each service simpler than I found it.\n\nI lead product engineering across web and mobile, and I use AI as a force multiplier, so we ship faster without giving up quality.",
     email: "ask@arghyadeep.com",
   },
   howIWork: {
-    description: `I own problems end to end: clarifying ambiguous product requirements, designing the system, and shepherding features from design docs into production. Over the last 7+ years, I've been building and evolving engagement products at scale, balancing reliability, UX, and delivery speed for enterprise customers.\n\nDay to day, that means defining service boundaries, shaping APIs that work well for both web and mobile, and tightening feedback loops with observability, CI/CD, and close collaboration with design and customer-facing teams. I care less about buzzwords and more about whether what we ship actually moves metrics and feels right to the people using it.\n\nI work on core engagement experiences — surveys, rewards, social, wellness, and cross-platform flows — for large enterprises, from backend microservices and data pipelines to React / React Native frontends.`,
+    description: `I believe the best engineering starts with ownership. I take an ambiguous idea, make it clear, design the system around it, and stay with it until it works for real people in production.\n\nMy path has had three acts. First a product builder: surveys, feeds and recognition on Empuls, where I learned that most of the job is making things work for real people. Then a platform owner: the survey microservice, pulse-survey reports, dynamic questions for enterprise clients, and the first plan and milestone features. Now Tech Lead on Compass, where the work is as much about judgement as code: security, reliability, and keeping the system simple.\n\nA few rules I keep. Fix a vulnerability across every service, not one endpoint at a time. Consolidate, don't duplicate. Settle scope before writing code. Roll back narrowly and re-release to a test group instead of pulling a whole feature. And push for root causes, not symptoms.\n\nI lead a team of about six engineers, and in the last year I reviewed nearly 600 pull requests alongside shipping 1,000+ of my own. Good teams make hard problems feel possible, and that's the kind of team I try to build.`,
     skills: [
       "React",
       "React Native",
@@ -52,36 +52,111 @@ export const SITE_CONTENT: SiteContent = {
   impactStories: [
     {
       number: "01",
+      title: "Stepped up to Tech Lead on Compass",
+      metric: { value: "1,000+", label: "pull requests in the last year" },
       description:
-        "Led a 3-month migration of a production mobile app from Flutter to React Native (Expo + Hermes) with a 2-developer team — migrating 1000+ files and 500+ components, using AI tooling to replace months of manual engineering work.",
+        "Leading product engineering across web and mobile for Compass by Xoxoday, the sales incentive and commission platform. Nearly 600 reviews and 340+ tickets resolved alongside, while directing a team of about six.",
     },
     {
       number: "02",
+      title: "Security as a property of the whole system",
+      metric: { value: "6", label: "vulnerability classes closed" },
       description:
-        "Owned a large-scale survey stack for 4+ years — from microservices and MongoDB pipelines to UI, reliably handling 100K+ survey users and high-volume response processing as adoption grew.",
+        "Injection, broken access control, SSRF, ReDoS, secrets leaking into logs and unauthenticated connections: each fixed across every affected service, not one endpoint at a time.",
     },
     {
       number: "03",
+      title: "The failures that don't announce themselves",
+      metric: { value: "11", label: "repos moved in one Node upgrade" },
       description:
-        "Helped shape engagement experiences across surveys, rewards, social, wellness, and mobile — working closely with product, design, and customer teams to ship the right abstractions, not just close tickets.",
+        "Connection-pool deadlocks, leaked message producers, silent data hand-offs and clock drift, plus the platform moves around them: a Kubernetes cutover and a plan to retire duplicate services.",
     },
     {
       number: "04",
+      title: "A small team, a big migration",
+      metric: { value: "3 months", label: "Flutter to React Native, 2 developers" },
       description:
-        "Built a collaborative online interview platform in 3 weeks during COVID — with shared cursors, WebRTC audio/video, live chat, and automatic test-case validation. Used by companies for real technical hiring.",
+        "Led the Flutter to React Native (Expo + Hermes) migration across 1000+ files and 500+ components, using AI tooling to turn months of manual work into weeks.",
+    },
+    {
+      number: "05",
+      title: "One problem, mastered",
+      metric: { value: "14M", label: "views, 100K+ survey users" },
+      description:
+        "Owned a large-scale survey stack for 4+ years, from microservices and MongoDB pipelines to UI, shaping engagement experiences across surveys, rewards, social and wellness as it grew.",
+    },
+    {
+      number: "06",
+      title: "Built when the office closed",
+      metric: { value: "3 weeks", label: "to a live interview platform" },
+      description:
+        "During the pandemic: shared cursors, WebRTC video, live chat and automatic test validation, and companies used it to hire real people.",
     },
   ],
   aiAdoptionStory: {
-    title: "🤖 AI Adoption Story",
-    subtitle: "I ranked #1 on my org's AI usage leaderboard. This is how it happened.",
-    description: `When AI coding tools rolled out across the org, most engineers tried them. I committed to making AI a daily collaborator — not a shortcut, but a thinking partner across architecture, code reviews, debugging, and migrations. The discipline of prompt crafting, context window management, and knowing when not to trust the model started compounding — I was shipping more, faster, without cutting corners on quality. Accepted diffs climbed because the suggestions were actually correct, and I knew enough to validate them. By Q1 2026, the numbers were in: I had generated nearly 2× the agent lines of code of the second-ranked engineer.`,
-    metrics: [
-      { label: "✅ Accepted Diffs", value: "12,550" },
-      { label: "⚡ Tab Completions", value: "5,984" },
-      { label: "🧠 Agent Lines of Code", value: "641,650" },
+    title: "AI Capability Story",
+    eyebrow: "From #1 on my org's AI leaderboard to agents as a daily engineering workflow",
+    headline: "I don't use AI to type faster. I use it to think wider, then verify everything it ships.",
+    highlight: "Nearly 2× the agent lines of code of the next-ranked engineer, with accepted diffs to match.",
+    paragraphs: [
+      "When AI coding tools rolled out across the org, most engineers tried them. I committed to making AI a daily collaborator: a thinking partner across architecture, code reviews, debugging and migrations, never a shortcut. Prompt craft, context management and knowing when not to trust the model started compounding.",
+      "That habit became a system. In the last five months alone I've run roughly 5,900 prompts and 1,100+ subagent calls through Claude Code, using it to lead the Flutter to React Native migration and to build Compass by Xoxoday as Tech Lead.",
+    ],
+    tools: [
+      {
+        id: "cursor",
+        name: "Cursor",
+        role: "In-editor agent, tab completions and fast iteration",
+        href: "https://cursor.com/?utm_source=arghyadeep.com&utm_medium=portfolio&utm_campaign=ai-capability-story&utm_content=cursor",
+      },
+      {
+        id: "grok",
+        name: "Grok",
+        role: "Research and second opinions",
+        href: "https://grok.com/?utm_source=arghyadeep.com&utm_medium=portfolio&utm_campaign=ai-capability-story&utm_content=grok",
+      },
+    ],
+    toolStats: [
+      {
+        tool: "cursor",
+        stats: [
+          { label: "Accepted diffs", value: 12550 },
+          { label: "Tab completions", value: 5984 },
+          { label: "Agent lines of code", value: 641650 },
+        ],
+      },
+      {
+        tool: "claude",
+        stats: [
+          { label: "Prompts, last 5 months", value: 5858 },
+          { label: "Subagent calls", value: 1137, suffix: "+" },
+        ],
+      },
+    ],
+    efficiency: {
+      title: "Context is the cost lever",
+      tokensBefore: "5.45M",
+      tokensAfter: "<1M",
+      tokensNote: "main-session tokens per prompt, over 5× leaner",
+      cachePercent: 97.8,
+      cacheNote: "of input served from cache",
+    },
+    principles: [
+      {
+        title: "Delegate with short briefs",
+        body: "Work is split across subagents with small, focused briefs instead of forking the whole conversation.",
+      },
+      {
+        title: "Keep sessions short",
+        body: "Cost scales with how much context each prompt re-reads, so I keep sessions tight and context deliberate.",
+      },
+      {
+        title: "Validate before you accept",
+        body: "Accepted diffs are the real metric: code good enough to ship, because I can judge what the model proposes.",
+      },
     ],
     details:
-      "The accepted diffs metric matters most — it reflects code that was good enough to actually ship. That number only grows when you understand your codebase deeply enough to guide the model, not just prompt it blindly.",
+      "Raw volume is not the point. Accepted diffs show the code was good enough to ship, and the token trend shows the discipline behind it. Engineering the context is the skill.",
   },
   selectedProjects: [
     {
@@ -104,7 +179,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       name: "Twitter UI in ReactJS",
       description:
-        "Rebuilt core Twitter UI patterns in ReactJS to deepen understanding of component composition, layout, and interactive feed performance.",
+        "Rebuilt core Twitter UI patterns in React to master component composition, layout, and feed performance, learning by building.",
       linkText: "View ↗",
     },
     {
@@ -134,10 +209,27 @@ export const SITE_CONTENT: SiteContent = {
       company: "SKaaS",
     },
     {
-      title: "React Bangalore Meetup #105",
+      title: "React Bangalore Meetup #102 — Speaker",
       description:
-        "Hosted and MC’d a React Native meetup attended by 120+ engineers, sharing practical AI-assisted migration workflows and community leadership insights.",
+        "Spoke on migrating a production mobile app from Flutter to React Native: the decisions, the pitfalls, and how AI tooling compressed the timeline.",
       company: "React Bangalore",
+      images: [
+        { src: "/talks/react-bangalore-102-1.jpg", alt: "Arghyadeep Majumder speaking at React Bangalore Meetup #102 about Flutter to React Native migration" },
+        { src: "/talks/react-bangalore-102-2.jpg", alt: "Arghyadeep presenting the automation layers of a Flutter to React Native migration" },
+      ],
+    },
+    {
+      title: "React Bangalore Meetup #105 — Organizer, Host & Speaker",
+      description:
+        "Organized and hosted the 105th React Bangalore meetup at Xoxoday HQ for 120+ engineers, then took the stage with \"Shipping vertical features: one folder, many repos, LLM agents\" — how one engineer can build a full-stack feature across microservices with AI agents, without cross-team handoffs. Proof that the best way to grow is to bring the community with you.",
+      company: "React Bangalore",
+      images: [
+        { src: "/talks/react-bangalore-105-host.jpg", alt: "Arghyadeep Majumder welcoming attendees at React Meetup #105, organized and hosted by React Bangalore and Xoxoday" },
+        { src: "/talks/react-bangalore-105-title.jpg", alt: "Opening slide of the talk Shipping vertical features: one folder, many repos, LLM agents" },
+        { src: "/talks/react-bangalore-105-talk.jpg", alt: "Presenting why one engineer should own the whole vertical feature using LLM agents", wide: true },
+        { src: "/talks/react-bangalore-105-vertical.jpg", alt: "Explaining the three ideas behind vertical features: span every layer, no cross-team handoffs, AI does the heavy lifting", wide: true },
+        { src: "/talks/react-bangalore-105-community.jpg", alt: "Group photo of the React Bangalore community at Meetup #105 at Xoxoday HQ", wide: true },
+      ],
     },
     {
       title: "Talk Proposal - Text Detection with AWS Rekognition",
@@ -152,15 +244,42 @@ export const SITE_CONTENT: SiteContent = {
       company: "AppJS Conference 2026",
     },
   ],
+  testimonials: [
+    {
+      quote:
+        "Arghya is an excellent mentor, he has been my mentor during my 6-month internship at Xoxoday, and I believe he is the best mentor I could have as he is pretty cool and friendly. His ability to work through the crisis and develop new ways to achieve the targets was always inspiring and I must say his teaching skills are excellent, I have genuinely enjoyed working with him.",
+      name: "Rahul Sharma",
+      context: "Mentee, Xoxoday internship · LinkedIn recommendation",
+    },
+    {
+      quote:
+        "We’ve worked together on several projects and Arghyadeep is one of the best people to have as a partner. I highly recommend him for frontend development as his work ethics is immaculate and so easy to work together with. He goes that extra mile to get things done and help you out when you need it. It is always a pleasure to work with him.",
+      name: "Ashish Patel",
+      context: "Colleague · LinkedIn recommendation",
+    },
+  ],
   experience: [
+    {
+      company: "Xoxoday",
+      position: "Tech Lead",
+      startDate: "October 2026",
+      endDate: "Present",
+      summary: [
+        "Tech Lead on Compass by Xoxoday, the sales incentive and commission platform for enterprise sales teams, leading product engineering across web and mobile.",
+        "Direct a team of about six across bulk upload, incentives, data tables, onboarding, production data and QA on a database migration, and review nearly 600 pull requests a year.",
+        "Ship every fix as a paired test and production change, and have shipped Estimator 2.0, a REST API connector, a metric builder, a document repository redesign and custom reports for an enterprise client.",
+        "Closed whole classes of security vulnerabilities across services, and led platform moves including a Node upgrade across about 11 repos, a Kubernetes cutover and consolidation of duplicate services.",
+      ],
+    },
     {
       company: "Xoxoday",
       position: "Senior Software Engineer",
       startDate: "April 2024",
-      endDate: "Present",
+      endDate: "October 2026",
       summary: [
         "Led delivery of a new Empuls mobile app using Expo + React Native in 3 months with a 2-developer team, migrating 1000+ files and 500+ components from Flutter to a Hermes-based React Native stack, heavily leveraging AI tools (Cursor) to replace months of engineering effort with a modest AI investment.",
         "Revamped the Empuls Store Catalog UI for desktop and mobile within the rewards marketplace, delivering a cleaner experience that boosted mobile adoption from 10% to 25% and has been maintained and evolved over 5+ years.",
+        "Moved onto Compass by Xoxoday as it grew, building the plan, milestone and computation services behind enterprise incentive programs.",
         "Own the Empuls employee survey stack for 4+ years, building and maintaining backend microservices, nano-services/jobs, MongoDB pipelines, and survey scheduling systems, along with the frontend UI, to reliably handle 100K+ survey users and high-volume response processing as adoption scaled.",
       ],
     },
@@ -190,42 +309,42 @@ export const SITE_CONTENT: SiteContent = {
     {
       name: "MicroNEWZY",
       summary:
-        "Built a short news service experiment to explore micro-content consumption, navigation, and performance trade-offs on the web.",
+        "A short-news experiment asking how little it takes to keep someone informed, and how fast the web can feel when you design around that.",
       linkPreview: "https://news.arghyadeep.com/",
       linkSource: "https://news.arghyadeep.com/",
     },
     {
       name: "YouTube Tutorial Maker",
       summary:
-        "Created a web app to record screen and camera together with offline support and PWA experience, making it easy to produce developer tutorials without heavyweight tooling.",
+        "A web app that records screen and camera together, offline-first as a PWA, so anyone can teach what they know without heavyweight tooling.",
       linkPreview: "https://github.com/argodeep/Screen-Recorder-with-webcam",
       linkSource: "https://github.com/argodeep/Screen-Recorder-with-webcam",
     },
     {
       name: "📦 ngx-light-pagination",
       summary:
-        "Lightweight Angular pagination library published on npm. Provides efficient and customizable pagination component for Angular applications.",
+        "A lightweight, customizable Angular pagination library, published on npm for other developers to build on.",
       linkPreview: "https://www.npmjs.com/package/ngx-light-pagination",
       linkSource: "https://www.npmjs.com/package/ngx-light-pagination",
     },
     {
       name: "Google Lens-like Text Recognition",
       summary:
-        "Implemented a React Native demo that performs text recognition similar to Google Lens, experimenting with on-device scanning and UX around camera flows.",
+        "A React Native demo that reads text through the camera like Google Lens, exploring what on-device scanning can feel like.",
       linkPreview: "https://youtu.be/fqwuPihkIi4",
       linkSource: "https://youtu.be/fqwuPihkIi4",
     },
     {
       name: "Twitter UI in ReactJS",
       summary:
-        "Rebuilt core Twitter UI patterns in ReactJS to deepen understanding of component composition, layout, and interactive feed performance.",
+        "Rebuilt core Twitter UI patterns in React to master component composition, layout, and feed performance, learning by building.",
       linkPreview: "https://www.linkedin.com/feed/update/urn:li:activity:6720534691264516096",
       linkSource: "https://www.linkedin.com/feed/update/urn:li:activity:6720534691264516096",
     },
     {
       name: "multi-repo-merge",
       summary:
-        "Built a custom Claude AI skill for cross-microservice deployment validation and merge orchestration across multiple repositories, proving enterprise-scale AI augmentation in developer workflows.",
+        "A custom Claude AI skill that validates deployments and orchestrates merges across microservices, proof that AI can work at enterprise scale.",
     },
     {
       name: "Other Experiments",
@@ -236,14 +355,23 @@ export const SITE_CONTENT: SiteContent = {
     },
   ],
   consulting: {
-    description: "I am currently open to Senior Software Engineer and Tech Lead roles with remote-first or hybrid teams. Let's build something fast.",
-    availability: "Open to remote-first and hybrid Tech Lead roles",
+    description: "The best work happens when ambitious people trust each other with hard problems. If you're building something that matters, and you want an engineering leader who ships, mentors, and sweats the details, let's talk.",
+    availability: "Open to conversations on Tech Lead and engineering leadership roles",
   },
   about: {
     description: `
-      I am currently open to Senior Software Engineer and Tech Lead roles with remote-first or hybrid teams. Let's build something fast.
+      The best work happens when ambitious people trust each other with hard problems. If you're building something that matters, and you want an engineering leader who ships, mentors, and sweats the details, let's talk.
+
+      I studied Electrical Engineering at TIT Agartala, one of Tripura's leading engineering colleges, before moving into software.
+
+      Off the clock, I play cricket: I represented Tripura in BCCI age-group cricket (U-16 to U-25), and these days I turn out for corporate teams in Bangalore.
     `,
     image: "/arghya.jpg",
+    secondaryImage: {
+      src: "/cricket.jpg",
+      alt: "Arghyadeep Majumder in cricket whites and a wide-brim hat on the pitch at golden hour",
+      caption: "Same game, different pitch: show up, stay patient, play the long innings.",
+    },
   },
 };
 

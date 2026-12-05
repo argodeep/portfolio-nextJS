@@ -9,15 +9,15 @@ interface Props {
 const { recognitions } = Astro.props;
 ---
 
-<Section text="Speaking & Tech Leadership" href="recognitions">
+<Section text="Giving Back" href="recognitions">
   <div class="space-y-8">
     {
-      recognitions.map(({ title, description, company, link }) => (
-        <div class="border-l-2 border-primary pl-6">
-          <h3 class="mb-2 font-serif text-xl font-semibold text-white">
+      recognitions.map(({ title, description, company, link, images }) => (
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <h3 class="mb-2 font-sans text-lg font-semibold tracking-tighter text-white">
             {title}
           </h3>
-          <p class="mb-2 text-sm text-primary font-medium">{company}</p>
+          <p class="mb-3 font-mono text-xs text-neutral">{company}</p>
           <p class="text-base text-neutral leading-relaxed">
             {description}
             {link && (
@@ -27,13 +27,25 @@ const { recognitions } = Astro.props;
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-primary hover:underline"
+                  class="text-white underline underline-offset-4 hover:opacity-80"
                 >
                   Details
                 </a>
               </>
             )}
           </p>
+          {images && (
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              {images.map(({ src, alt, wide }) => (
+                <img
+                  src={src}
+                  alt={alt}
+                  loading="lazy"
+                  class={`w-full rounded-xl border border-line object-cover ${wide ? "col-span-2 aspect-[4/3] md:aspect-[16/9]" : "aspect-[3/4]"}`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       ))
     }

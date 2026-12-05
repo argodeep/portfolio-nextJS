@@ -5,25 +5,44 @@ type Props = HeroProps;
 const { name, specialty, summary, email } = Astro.props;
 ---
 
-<section class="py-24 md:py-32" id="#hero">
+<section class="hero-glow relative py-20 md:py-28" id="hero">
+  <p
+    class="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-xs tracking-tight text-neutral"
+  >
+    <span class="size-1.5 rounded-full bg-white"></span>
+    {specialty}
+  </p>
   <h1
-    class="mb-1.5 font-serif text-6xl font-bold tracking-tightest text-white sm:text-7xl md:mb-0 md:text-8xl"
+    class="mb-8 font-sans text-5xl font-semibold tracking-tightest text-white sm:text-6xl md:text-7xl"
   >
     {name}
   </h1>
   <p
-    class="mb-9 font-serif text-3xl leading-11.5 font-bold tracking-tighter text-primary sm:text-4xl md:text-5xl"
-  >
-    {specialty}
-  </p>
-  <p
-    class="mb-16 whitespace-pre-wrap text-sm font-normal text-neutral md:text-base"
+    class="mb-12 max-w-2xl whitespace-pre-wrap text-base leading-relaxed text-neutral md:text-lg"
   >
     {summary}
   </p>
 
-  <a
-    class="inline-block rounded-full bg-primary px-8 py-5 text-sm leading-5 font-medium text-[#fff]"
-    href={`mailto:${email}`}>Get in Touch</a
-  >
+  <div class="flex flex-wrap gap-3">
+    <a
+      class="inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-[550] tracking-[-0.2px] text-black transition-opacity hover:opacity-85"
+      href={`mailto:${email}`}>Get in Touch</a
+    >
+    <a
+      class="inline-flex h-11 items-center rounded-full border border-line px-6 text-sm font-[550] tracking-[-0.2px] text-white transition-colors hover:bg-surface"
+      href="#experience">See the Journey</a
+    >
+  </div>
 </section>
+
+<script>
+  // Soft spotlight that follows the pointer behind the hero
+  const hero = document.querySelector<HTMLElement>("#hero");
+  if (hero && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      hero.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  }
+</script>
