@@ -19,7 +19,7 @@ try {
 
 const stats = [
   { value: 8, suffix: "+", label: "years shipping products end to end", icon: "calendar", color: "var(--aurora-3)" },
-  { value: 5, suffix: "K+", label: "engineers following the journey on LinkedIn", icon: "users", color: "var(--aurora-1)" },
+  { value: 5, countTo: 5000, suffix: "K+", label: "engineers following the journey on LinkedIn", icon: "users", color: "var(--aurora-1)" },
   { value: stars, suffix: "★", label: `open-source stars across ${repos} public repos`, icon: "star", color: "var(--aurora-2)" },
 ];
 ---
@@ -27,7 +27,7 @@ const stats = [
 <section class="reveal py-10 md:py-14" aria-label="By the numbers">
   <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
     {
-      stats.map(({ value, suffix, label, icon, color }) => (
+      stats.map(({ value, countTo, suffix, label, icon, color }) => (
         <div class="rounded-2xl border border-line bg-surface p-6" style={`--stat:${color}`}>
           <span class="stat-icon mb-4 block">
             <svg
@@ -59,7 +59,7 @@ const stats = [
             </svg>
           </span>
           <dt class="font-mono text-3xl font-semibold tracking-tighter text-white md:text-4xl">
-            <span data-count={value}>{value}</span>{suffix}
+            <span data-count={countTo ?? value} data-final={value}>{value}</span>{suffix}
           </dt>
           <dd class="mt-2 text-sm leading-snug text-neutral">{label}</dd>
         </div>
@@ -69,26 +69,42 @@ const stats = [
 </section>
 
 <script>
-  // Count up each number once, when it scrolls into view
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        io.unobserve(e.target);
-        const el = e.target as HTMLElement;
-        const end = Number(el.dataset.count);
-        if (reduce) return;
-        const start = performance.now();
-        const tick = (now: number) => {
-          const t = Math.min((now - start) / 1400, 1);
-          el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
-          if (t < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    },
-    { threshold: 0.6 },
-  );
-  document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+  // Number counter on the three cards: runs each time a card scrolls into view, and again on hover.
+  // The server-rendered value is the fallback without JavaScript or with reduced motion.
+  const numbers = document.querySelectorAll<HTMLElement>("[data-count]");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const running = new WeakMap<HTMLElement, number>();
+
+    const run = (el: HTMLElement) => {
+      cancelAnimationFrame(running.get(el) ?? 0);
+      const end = Number(el.dataset.count);
+      const start = performance.now() + 250; // let the section fade in first
+      const tick = (now: number) => {
+        const t = Math.min(Math.max((now - start) / 2000, 0), 1);
+        const value = Math.round(end * (1 - Math.pow(1 - t, 3)));
+        // "5K+" counts up as 0 … 4,999 and then settles on its short form
+        el.textContent = t < 1 ? value.toLocaleString("en-US") : el.dataset.final!;
+        const suffix = el.nextSibling;
+        if (end >= 1000 && suffix) suffix.textContent = t < 1 ? "+" : "K+";
+        if (t < 1) running.set(el, requestAnimationFrame(tick));
+      };
+      running.set(el, requestAnimationFrame(tick));
+    };
+
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const el = e.target as HTMLElement;
+          if (e.isIntersecting) run(el);
+          else el.textContent = "0";
+        }),
+      { threshold: 0.6 },
+    );
+
+    numbers.forEach((el) => {
+      el.textContent = "0";
+      io.observe(el);
+      el.closest("dt")?.parentElement?.addEventListener("pointerenter", () => run(el));
+    });
+  }
 </script>

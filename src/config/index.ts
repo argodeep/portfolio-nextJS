@@ -419,7 +419,7 @@ export const SITE_CONTENT: SiteContent = {
       company: "Xoxoday",
       position: "Senior Software Engineer",
       startDate: "April 2024",
-      endDate: "October 2026",
+      endDate: "September 2026",
       summary: [
         "Led delivery of a new Empuls mobile app using Expo + React Native in 3 months with a 2-developer team, migrating 1000+ files and 500+ components from Flutter to a Hermes-based React Native stack, heavily leveraging AI tools (Cursor) to replace months of engineering effort with a modest AI investment.",
         "Revamped the Empuls Store Catalog UI for desktop and mobile within the rewards marketplace, delivering a cleaner experience that boosted mobile adoption from 10% to 25% and has been maintained and evolved over 5+ years.",
