@@ -2,16 +2,22 @@
 interface Props {
   text: string;
   href: string;
+  /** Constrain the content (not the title) to ~920px, for text-heavy sections. */
+  narrow?: boolean;
+  /** Drop the gradient accent under the title for a monochrome section. */
+  plain?: boolean;
 }
 
-const { text, href } = Astro.props;
+const { text, href, narrow = false, plain = false } = Astro.props;
 ---
 
-<section id={href} class="py-24">
+<section id={href} class="reveal py-16 md:py-24">
   <h2
-    class="mb-14 font-serif text-4xl font-bold tracking-tighter text-white md:text-5xl"
+    class={`section-title ${plain ? "section-title-plain" : ""} relative mb-10 border-b border-line pb-4 font-sans text-2xl font-semibold tracking-tighter text-white md:mb-12 md:text-4xl`}
   >
     {text}
   </h2>
-  <slot />
+  <div class={narrow ? "max-w-[920px]" : ""}>
+    <slot />
+  </div>
 </section>

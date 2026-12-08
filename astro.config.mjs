@@ -5,17 +5,18 @@ import { fontProviders } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://arghyadeep.com",
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Gabarito",
-      cssVariable: "--font-gabarito",
-      fallbacks: ["ui-serif", "serif"],
+      name: "Geist Mono",
+      cssVariable: "--font-geist-mono",
+      fallbacks: ["ui-monospace", "monospace"],
     },
     {
       provider: fontProviders.fontsource(),
-      name: "Be Vietnam Pro",
-      cssVariable: "--font-be-vietnam-pro",
+      name: "Geist",
+      cssVariable: "--font-geist",
       fallbacks: ["system-ui", "sans-serif"],
     },
   ],

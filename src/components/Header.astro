@@ -9,8 +9,9 @@ const { siteLogo, navLinks } = Astro.props;
 ---
 
 <header
-  class="sticky top-0 z-50 mx-auto flex max-w-5xl animate-slide-in justify-between bg-black px-5 py-6"
+  class="sticky top-0 z-50 w-full animate-slide-in border-b border-line/60 bg-black/70 backdrop-blur-md"
 >
+  <div class="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-4 md:px-8">
   <a href="/" aria-label="Home link">
     <Image
       class="rounded-full"
@@ -21,6 +22,16 @@ const { siteLogo, navLinks } = Astro.props;
     />
   </a>
 
+  <div class="flex items-center gap-1 sm:order-last">
+  <button
+    type="button"
+    id="theme-toggle"
+    class="inline-flex size-9 items-center justify-center rounded-full border border-line text-neutral transition-colors hover:text-white"
+    aria-label="Toggle theme"
+  >
+    <svg class="hidden size-4 [:root[data-theme=light]_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+    <svg class="block size-4 [:root[data-theme=light]_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+  </button>
   <button
     type="button"
     id="menu-button"
@@ -30,9 +41,10 @@ const { siteLogo, navLinks } = Astro.props;
   >
     <Menu />
   </button>
+  </div>
 
   <nav
-    class="absolute top-20 right-5 hidden rounded-xl border border-neutral/40 bg-black px-4 py-5 text-neutral sm:static sm:block sm:border-0 sm:bg-transparent sm:p-0"
+    class="absolute top-20 right-5 hidden rounded-2xl border border-line bg-surface px-4 py-5 text-neutral sm:static sm:block sm:border-0 sm:bg-transparent sm:p-0"
     id="main-menu"
   >
     <ul class="gap-2 sm:flex">
@@ -40,7 +52,7 @@ const { siteLogo, navLinks } = Astro.props;
         navLinks.map((link) => (
           <li class="relative">
             <a
-              class={`nav-item relative block p-2 text-sm font-medium transition-all duration-500 after:absolute after:bottom-0 after:left-2/4 after:h-2 after:w-1 after:-translate-x-2/4 after:text-primary after:opacity-0 after:content-['•'] hover:text-white`}
+              class={`nav-item relative block rounded-full px-3 py-1.5 text-sm font-[550] tracking-[-0.2px] transition-colors duration-300 hover:text-white`}
               href={link.href}
             >
               {link.text}
@@ -50,9 +62,23 @@ const { siteLogo, navLinks } = Astro.props;
       }
     </ul>
   </nav>
+  </div>
 </header>
 
 <script>
+  // Theme toggle: persists choice, falls back to system preference on first visit
+  document.querySelector("#theme-toggle")?.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", next === "light" ? "#fcfbf9" : "#121110");
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  });
+
   // Toggle mobile menu
   const button = document.querySelector("#menu-button");
   const menu = document.querySelector("#main-menu");
@@ -76,9 +102,9 @@ const { siteLogo, navLinks } = Astro.props;
         if (entry.isIntersecting) {
           navItems.forEach((item) => {
             if (item.getAttribute("href") === `#${entry.target.id}`) {
-              item.classList.add("text-white", "md:after:opacity-100");
+              item.classList.add("text-white", "bg-surface");
             } else {
-              item.classList.remove("text-white", "md:after:opacity-100");
+              item.classList.remove("text-white", "bg-surface");
             }
           });
         }

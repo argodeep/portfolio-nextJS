@@ -1,25 +1,85 @@
 ---
 import Section from "./Section.astro";
+import SkillIcon from "./SkillIcon.astro";
 import type { HowIWorkProps } from "@types";
 
 type Props = HowIWorkProps;
 
-const { description, skills } = Astro.props;
+const { statement, intro, pillars, skillGroups } = Astro.props;
+
+// One shared palette with the AI card (teal, indigo, terracotta, and a blend of the last two).
+const accents = [
+  "var(--aurora-3)",
+  "var(--aurora-1)",
+  "var(--aurora-2)",
+  "color-mix(in srgb, var(--aurora-1) 50%, var(--aurora-2))",
+];
 ---
 
-<Section text="How I work as a Senior Engineer" href="how-i-work">
-  <div class="space-y-8">
-    <div class="whitespace-pre-wrap text-base text-neutral leading-relaxed md:text-lg">
-      {description}
+<Section text="How I Lead" href="how-i-work" plain>
+  <div class="space-y-14 md:space-y-20">
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <h3
+        class="font-sans text-4xl font-semibold leading-[1.05] tracking-tighter text-white md:text-5xl lg:text-6xl"
+      >
+        {statement}
+      </h3>
+      <p class="max-w-[58ch] text-base leading-relaxed text-neutral md:text-lg lg:pt-3">
+        {intro}
+      </p>
     </div>
-    <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-[auto_auto_1fr]">
       {
-        skills.map((skill) => (
-          <div class="rounded-lg border border-neutral/20 bg-neutral/5 px-4 py-3 text-center text-sm font-medium text-neutral hover:bg-neutral/10 transition-colors">
-            {skill}
+        pillars.map(({ title, summary, practices }, i) => (
+          <div class="ai-stat flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 md:p-7 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-y-5">
+            <div class="flex items-center justify-between">
+              <span class="size-2 rounded-full" style={`background:${accents[i % accents.length]}`} aria-hidden="true" />
+              <span class="font-mono text-xs text-neutral">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <div>
+              <h4 class="font-sans text-xl font-semibold tracking-tighter text-white">{title}</h4>
+              <p class="mt-2 text-sm leading-snug text-neutral">{summary}</p>
+            </div>
+            <ul class="mt-auto space-y-2.5 lg:mt-0 border-t border-line pt-5 text-sm leading-snug text-neutral">
+              {practices.map((practice) => (
+                <li class="flex gap-2.5">
+                  <span class="text-white/40" aria-hidden="true">–</span>
+                  <span>{practice}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))
       }
+    </div>
+
+    <div>
+      <p class="mb-5 font-mono text-xs uppercase tracking-widest text-neutral">The toolkit</p>
+      <dl class="border-t border-line">
+        {
+          skillGroups.map(({ label, icon, summary, items }) => (
+            <div class="lead-cell grid gap-4 border-b border-line py-6 md:grid-cols-[300px_1fr] md:gap-10 md:px-2">
+              <div class="flex items-start gap-4">
+                <span class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-line text-white">
+                  <SkillIcon name={icon} class="size-5" />
+                </span>
+                <div>
+                  <dt class="font-sans text-lg font-semibold tracking-tighter text-white">{label}</dt>
+                  <p class="mt-1 text-sm leading-snug text-neutral">{summary}</p>
+                </div>
+              </div>
+              <dd class="flex flex-wrap content-start gap-2 md:pt-1">
+                {items.map((item) => (
+                  <span class="inline-flex items-center rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-white">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </div>
 </Section>

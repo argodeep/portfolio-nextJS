@@ -1,0 +1,28 @@
+---
+import Section from "./Section.astro";
+import type { TestimonialProps } from "@types";
+
+interface Props {
+  testimonials: TestimonialProps[];
+}
+
+const { testimonials } = Astro.props;
+---
+
+<Section text="In Their Words" href="testimonials">
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {
+      testimonials.map(({ quote, name, context }) => (
+        <figure class="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 md:p-8">
+          <blockquote class="mb-6 text-base leading-relaxed text-neutral">
+            <span class="mr-1 font-mono text-2xl leading-none text-white">“</span>{quote}
+          </blockquote>
+          <figcaption>
+            <span class="block text-sm font-semibold text-white">{name}</span>
+            <span class="font-mono text-xs text-neutral">{context}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</Section>

@@ -1,0 +1,47 @@
+---
+import Section from "./Section.astro";
+import type { ActProps } from "@types";
+
+interface Props {
+  acts: ActProps[];
+}
+
+const { acts } = Astro.props;
+const rows = [
+  { key: "work", label: "The work" },
+  { key: "lesson", label: "The lesson" },
+  { key: "setsUp", label: "What it set up" },
+] as const;
+---
+
+<Section text="The Story in Three Acts" href="acts">
+  {/* Subgrid keeps "the work / the lesson / what it set up" aligned across all three cards on desktop. */}
+  <div class="grid gap-4 md:grid-cols-3 md:grid-rows-[auto_1fr_auto_auto] md:gap-y-0">
+    {
+      acts.map((act, i) => (
+        <article
+          class="act-card relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-line p-6 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-y-6 md:p-8"
+          style={`--p:${((i + 1) / acts.length) * 100}%`}
+        >
+          <span class="act-progress" aria-hidden="true"></span>
+          <header>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-widest text-neutral">{act.label}</span>
+              <span class="font-mono text-xs text-neutral">{i + 1} / {acts.length}</span>
+            </div>
+            <h3 class="text-gradient mt-4 font-sans text-4xl font-semibold tracking-tighter md:text-5xl">
+              {act.title}
+            </h3>
+            <p class="mt-2 text-base font-medium text-white">{act.tagline}</p>
+          </header>
+          {rows.map(({ key, label }) => (
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-neutral">{label}</p>
+              <p class="mt-2 text-sm leading-relaxed text-neutral md:text-base">{act[key]}</p>
+            </div>
+          ))}
+        </article>
+      ))
+    }
+  </div>
+</Section>
