@@ -488,7 +488,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       name: "multi-repo-merge",
       summary:
-        "A custom Claude AI skill that validates deployments and orchestrates merges across microservices, proof that AI can work at enterprise scale.",
+        "A custom Claude AI skill that validates and orchestrates merges across microservices, proof that AI can work at enterprise scale.",
     },
     {
       name: "Other Experiments",
