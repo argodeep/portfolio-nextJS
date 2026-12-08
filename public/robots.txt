@@ -30,4 +30,4 @@ User-agent: DuckAssistBot
 User-agent: YouBot
 Allow: /
 
-Sitemap: https://arghyadeep.com/sitemap.xml
+Sitemap: https://www.arghyadeep.com/sitemap.xml
