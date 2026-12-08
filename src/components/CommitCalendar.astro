@@ -1,0 +1,73 @@
+---
+import type { Day } from "../lib/contributions";
+
+interface Props {
+  title: string;
+  days: Day[];
+  link?: { text: string; href: string };
+}
+
+const { title, days, link } = Astro.props;
+
+const total = days.reduce((sum, d) => sum + d.count, 0);
+const activeDays = days.filter((d) => d.count > 0).length;
+
+// Four intensity levels from the quartiles of active days, so one huge day doesn't wash out the rest.
+const sorted = days.map((d) => d.count).filter(Boolean).sort((a, b) => a - b);
+const q = (p: number) => sorted[Math.floor((sorted.length - 1) * p)] ?? 0;
+const level = (n: number) => (n === 0 ? 0 : n <= q(0.25) ? 1 : n <= q(0.5) ? 2 : n <= q(0.75) ? 3 : 4);
+
+const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+const offset = days.length ? utc(days[0].date).getUTCDay() : 0; // blank cells before the first Sunday
+const weeks = Math.ceil((days.length + offset) / 7);
+
+// One month label per month, placed on the week column where it starts.
+const months: { label: string; column: number }[] = [];
+days.forEach((d, i) => {
+  const label = utc(d.date).toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+  const column = Math.floor((i + offset) / 7) + 1;
+  const last = months.at(-1);
+  if (last?.label === label) return;
+  if (last && column - last.column < 3) months.pop();
+  months.push({ label, column });
+});
+
+const pretty = (date: string) =>
+  utc(date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const fmt = (n: number) => n.toLocaleString("en-US");
+---
+
+<div class="rounded-2xl border border-line bg-surface p-5 md:p-7">
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+    <h3 class="font-sans text-lg font-semibold tracking-tighter text-white">{title}</h3>
+    <p class="text-sm text-neutral">
+      <span class="font-mono text-white">{fmt(total)}</span> contributions ·{" "}
+      <span class="font-mono text-white">{activeDays}</span> active days
+      {link && (
+        <>
+          {" · "}
+          <a href={link.href} target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-white">
+            {link.text} ↗
+          </a>
+        </>
+      )}
+    </p>
+  </div>
+
+  <div class="commit-scroll overflow-x-auto pb-2">
+    <div class="min-w-[680px]">
+      <div class="commit-months" style={`--weeks:${weeks}`} aria-hidden="true">
+        {months.map((m) => <span style={`grid-column:${m.column}`}>{m.label}</span>)}
+      </div>
+      <div
+        class="commit-grid"
+        style={`--weeks:${weeks}`}
+        role="img"
+        aria-label={`${title}: ${fmt(total)} GitHub contributions over ${activeDays} active days in the last year`}
+      >
+        {Array.from({ length: offset }, () => <span />)}
+        {days.map((d) => <span class="commit-day" data-level={level(d.count)} title={`${d.count} on ${pretty(d.date)}`} />)}
+      </div>
+    </div>
+  </div>
+</div>
