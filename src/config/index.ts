@@ -303,7 +303,7 @@ export const SITE_CONTENT: SiteContent = {
     {
       name: "Google Lens-like Text Recognition",
       description:
-        "React Native demo performing text recognition similar to Google Lens — experimenting with on-device scanning and UX around camera flows.",
+        "React Native demo performing text recognition similar to Google Lens with AWS Rekognition — experimenting with UX around camera flows.",
       demoLink: "#",
     },
     {
@@ -474,9 +474,9 @@ export const SITE_CONTENT: SiteContent = {
     {
       name: "Google Lens-like Text Recognition",
       summary:
-        "A React Native demo that reads text through the camera like Google Lens, exploring what on-device scanning can feel like.",
+        "A React Native demo that photographs text and reads it with AWS Rekognition, similar to Google Lens.",
       linkPreview: "https://youtu.be/fqwuPihkIi4",
-      linkSource: "https://youtu.be/fqwuPihkIi4",
+      linkSource: "https://github.com/argodeep/Google_lens-ReactNative",
     },
     {
       name: "Twitter UI in ReactJS",
