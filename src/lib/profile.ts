@@ -6,7 +6,7 @@ import { SITE_CONFIG, SITE_CONTENT } from "../config";
  * All of it derives from the same config that renders the page, so it can't drift.
  */
 
-export const SITE_URL = (SITE_CONFIG.canonicalURL ?? "https://arghyadeep.com").replace(/\/$/, "");
+export const SITE_URL = (SITE_CONFIG.canonicalURL ?? "https://www.arghyadeep.com").replace(/\/$/, "");
 export const abs = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 const C = SITE_CONTENT;

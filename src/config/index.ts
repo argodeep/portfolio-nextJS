@@ -21,7 +21,7 @@ export const SITE_CONFIG: SiteConfig = {
     { text: "LinkedIn", href: "https://linkedin.com/in/argodeep" },
   ],
   socialImage: "/og-image.png",
-  canonicalURL: "https://arghyadeep.com",
+  canonicalURL: "https://www.arghyadeep.com",
 };
 
 export const SITE_CONTENT: SiteContent = {
