@@ -1,0 +1,94 @@
+---
+// Build-time GitHub lookup with a static fallback, so the build never fails offline.
+let stars = 30;
+let repos = 13;
+try {
+  const res = await fetch(
+    "https://api.github.com/users/argodeep/repos?per_page=100",
+    { signal: AbortSignal.timeout(4000) },
+  );
+  if (res.ok) {
+    const data = (await res.json()) as { fork: boolean; stargazers_count: number }[];
+    const own = data.filter((r) => !r.fork);
+    stars = own.reduce((sum, r) => sum + r.stargazers_count, 0);
+    repos = data.length;
+  }
+} catch {
+  /* keep fallback values */
+}
+
+const stats = [
+  { value: 8, suffix: "+", label: "years shipping products end to end", icon: "calendar", color: "var(--aurora-3)" },
+  { value: 5, suffix: "K+", label: "engineers following the journey on LinkedIn", icon: "users", color: "var(--aurora-1)" },
+  { value: stars, suffix: "★", label: `open-source stars across ${repos} public repos`, icon: "star", color: "var(--aurora-2)" },
+];
+---
+
+<section class="reveal py-10 md:py-14" aria-label="By the numbers">
+  <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    {
+      stats.map(({ value, suffix, label, icon, color }) => (
+        <div class="rounded-2xl border border-line bg-surface p-6" style={`--stat:${color}`}>
+          <span class="stat-icon mb-4 block">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="size-5"
+              aria-hidden="true"
+            >
+              {icon === "calendar" && (
+                <>
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                  <path d="m9 16 2 2 4-4" />
+                </>
+              )}
+              {icon === "users" && (
+                <>
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </>
+              )}
+              {icon === "star" && <path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8l-6.2 3.3L7 14.2 2 9.3l6.9-1z" />}
+            </svg>
+          </span>
+          <dt class="font-mono text-3xl font-semibold tracking-tighter text-white md:text-4xl">
+            <span data-count={value}>{value}</span>{suffix}
+          </dt>
+          <dd class="mt-2 text-sm leading-snug text-neutral">{label}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<script>
+  // Count up each number once, when it scrolls into view
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const el = e.target as HTMLElement;
+        const end = Number(el.dataset.count);
+        if (reduce) return;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / 1400, 1);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+    },
+    { threshold: 0.6 },
+  );
+  document.querySelectorAll("[data-count]").forEach((el) => io.observe(el));
+</script>

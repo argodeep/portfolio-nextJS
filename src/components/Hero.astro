@@ -1,29 +1,63 @@
 ---
+import { Image } from "astro:assets";
 import type { HeroProps } from "@types";
-type Props = HeroProps;
+type Props = HeroProps & { links?: { text: string; href: string }[] };
 
-const { name, specialty, summary, email } = Astro.props;
+const { name, specialty, summary, email, links = [] } = Astro.props;
 ---
 
-<section class="py-24 md:py-32" id="#hero">
+<section class="relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1fr_360px]" id="hero">
+  <div>
+  <p
+    class="mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-xs tracking-tight text-neutral"
+  >
+    <span class="size-1.5 rounded-full bg-white"></span>
+    {specialty}
+  </p>
   <h1
-    class="mb-1.5 font-serif text-6xl font-bold tracking-tightest text-white sm:text-7xl md:mb-0 md:text-8xl"
+    class="text-gradient mb-8 font-sans text-5xl font-semibold tracking-tightest sm:text-6xl md:text-8xl"
   >
     {name}
   </h1>
   <p
-    class="mb-9 font-serif text-3xl leading-11.5 font-bold tracking-tighter text-primary sm:text-4xl md:text-5xl"
-  >
-    {specialty}
-  </p>
-  <p
-    class="mb-16 whitespace-pre-wrap text-sm font-normal text-neutral md:text-base"
+    class="mb-12 max-w-2xl whitespace-pre-wrap text-base leading-relaxed text-neutral md:text-lg"
   >
     {summary}
   </p>
 
-  <a
-    class="inline-block rounded-full bg-primary px-8 py-5 text-sm leading-5 font-medium text-[#fff]"
-    href={`mailto:${email}`}>Get in Touch</a
-  >
+  <div class="flex flex-wrap gap-3">
+    <a
+      class="btn-gradient inline-flex h-11 items-center rounded-full px-6 text-sm font-[550] tracking-[-0.2px] transition-opacity hover:opacity-90"
+      href={`mailto:${email}`}>Get in Touch</a
+    >
+    <a
+      class="inline-flex h-11 items-center rounded-full border border-line px-6 text-sm font-[550] tracking-[-0.2px] text-white transition-colors hover:bg-surface"
+      href="#experience">See the Journey</a
+    >
+    {
+      links.map(({ text, href }) => (
+        <a
+          class="inline-flex h-11 items-center gap-1.5 rounded-full border border-line px-5 text-sm font-[550] tracking-[-0.2px] text-white transition-colors hover:bg-surface"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {text}
+          <span class="text-neutral" aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+  </div>
+  </div>
+  <div class="hero-portrait mx-auto hidden w-full max-w-[360px] lg:block">
+    <div class="rounded-[2rem] p-[2px] hero-ring">
+      <Image
+        class="aspect-[4/5] w-full rounded-[calc(2rem-2px)] object-cover"
+        src="/arghya.jpg"
+        width="720"
+        height="900"
+        alt={name}
+      />
+    </div>
+  </div>
 </section>

@@ -1,6 +1,33 @@
+# Welcome, humans, search engines and AI agents. Everything on this site is public.
+# Machine-readable versions of the whole profile:
+#   /llms.txt        index for LLMs (llmstxt.org)
+#   /llms-full.txt   the full portfolio as Markdown
+#   /resume.json     JSON Resume
+
 User-agent: *
 Allow: /
 Disallow: /.astro/
 Disallow: /.git/
 
-Sitemap: https://arghyadeep.dev/sitemap.xml
+# AI search, assistants and agents: explicitly welcome
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+User-agent: YouBot
+Allow: /
+
+Sitemap: https://arghyadeep.com/sitemap.xml

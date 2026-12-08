@@ -1,25 +1,36 @@
 ---
-import { SITE_CONTENT } from "@config";
+import { SITE_CONFIG, SITE_CONTENT } from "@config";
 import Hero from "@components/Hero.astro";
 import Layout from "@layouts/Layout.astro";
+import Stats from "@components/Stats.astro";
+import Acts from "@components/Acts.astro";
+import Decisions from "@components/Decisions.astro";
 import HowIWork from "@components/HowIWork.astro";
 import AiAdoptionStory from "@components/AiAdoptionStory.astro";
 import Experience from "@components/Experience.astro";
 import ImpactStories from "@components/ImpactStories.astro";
 import Projects from "@components/Projects.astro";
 import Recognitions from "@components/Recognitions.astro";
+import Testimonials from "@components/Testimonials.astro";
 import About from "@components/About.astro";
 
 import "../styles/global.css";
+
+// Outbound profile links shown next to the primary call to action
+const ctaLinks = SITE_CONFIG.socialLinks.filter(({ text }) => ["LinkedIn", "GitHub"].includes(text));
 ---
 
 <Layout>
-  <Hero {...SITE_CONTENT.hero} />
+  <Hero {...SITE_CONTENT.hero} links={ctaLinks} />
+  <Stats />
+  <Acts acts={SITE_CONTENT.acts} />
+  <ImpactStories stories={SITE_CONTENT.impactStories} />
+  <Decisions decisions={SITE_CONTENT.decisions} />
   <HowIWork {...SITE_CONTENT.howIWork} />
   <AiAdoptionStory {...SITE_CONTENT.aiAdoptionStory} />
   <Experience experience={SITE_CONTENT.experience} />
-  <ImpactStories stories={SITE_CONTENT.impactStories} />
   <Projects projects={SITE_CONTENT.projects} />
   <Recognitions recognitions={SITE_CONTENT.recognitions} />
-  <About {...SITE_CONTENT.about} name={SITE_CONTENT.hero.name} />
+  <Testimonials testimonials={SITE_CONTENT.testimonials} />
+  <About {...SITE_CONTENT.about} name={SITE_CONTENT.hero.name} email={SITE_CONTENT.hero.email} links={ctaLinks} />
 </Layout>

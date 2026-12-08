@@ -1,0 +1,49 @@
+---
+import Section from "./Section.astro";
+import type { DecisionProps } from "@types";
+
+interface Props {
+  decisions: DecisionProps[];
+}
+
+const { decisions } = Astro.props;
+---
+
+<Section text="The Decision Journal" href="decisions">
+  <p class="mb-8 max-w-2xl text-base leading-relaxed text-neutral md:text-lg">
+    Results show what happened. Decisions show how I think. A few calls from real systems, with the details filed off.
+  </p>
+  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {
+      decisions.map(({ title, situation, call, principle, cost, outcome }, i) => (
+        <article class="decision-card relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6">
+          <span class="font-mono text-xs text-neutral">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="mt-2 font-sans text-lg font-semibold leading-snug tracking-tighter text-white">{title}</h3>
+          <dl class="mt-4 space-y-3 text-sm leading-relaxed">
+            <div>
+              <dt class="font-mono text-xs uppercase tracking-widest text-neutral">Situation</dt>
+              <dd class="mt-1 text-neutral">{situation}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs uppercase tracking-widest text-neutral">The call</dt>
+              <dd class="mt-1 text-white">{call}</dd>
+            </div>
+            {cost && (
+              <div>
+                <dt class="font-mono text-xs uppercase tracking-widest text-neutral">The cost</dt>
+                <dd class="mt-1 text-neutral">{cost}</dd>
+              </div>
+            )}
+            {outcome && (
+              <div>
+                <dt class="font-mono text-xs uppercase tracking-widest text-neutral">How it ended</dt>
+                <dd class="mt-1 text-neutral">{outcome}</dd>
+              </div>
+            )}
+          </dl>
+          <p class="mt-5 border-t border-line pt-4 text-sm italic text-neutral">{principle}</p>
+        </article>
+      ))
+    }
+  </div>
+</Section>

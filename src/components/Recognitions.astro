@@ -7,17 +7,26 @@ interface Props {
 }
 
 const { recognitions } = Astro.props;
+
+// Latest first; Array.sort is stable, so equal years keep their configured order.
+const sorted = [...recognitions].sort((a, b) => b.year - a.year);
+
+// Cards with an explicit `position` are moved into that slot.
+for (const card of recognitions.filter((r) => r.position)) {
+  sorted.splice(sorted.indexOf(card), 1);
+  sorted.splice(card.position! - 1, 0, card);
+}
 ---
 
-<Section text="Speaking & Tech Leadership" href="recognitions">
-  <div class="space-y-8">
+<Section text="Giving Back" href="recognitions">
+  <div class="grid gap-4 md:grid-cols-2">
     {
-      recognitions.map(({ title, description, company, link }) => (
-        <div class="border-l-2 border-primary pl-6">
-          <h3 class="mb-2 font-serif text-xl font-semibold text-white">
+      sorted.map(({ title, description, company, link, images }) => (
+        <div class="flex flex-col rounded-2xl border border-line bg-surface p-6">
+          <h3 class="mb-2 font-sans text-lg font-semibold tracking-tighter text-white">
             {title}
           </h3>
-          <p class="mb-2 text-sm text-primary font-medium">{company}</p>
+          <p class="mb-3 font-mono text-xs text-neutral">{company}</p>
           <p class="text-base text-neutral leading-relaxed">
             {description}
             {link && (
@@ -27,13 +36,27 @@ const { recognitions } = Astro.props;
                   href={link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-primary hover:underline"
+                  class="text-white underline underline-offset-4 hover:opacity-80"
                 >
                   Details
                 </a>
               </>
             )}
           </p>
+          {images && (
+            <div class="mt-5 grid grid-cols-3 gap-2">
+              {images.map(({ src, alt }) => (
+                <a href={src} target="_blank" rel="noopener" class="block overflow-hidden rounded-xl border border-line">
+                  <img
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    class="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105"
+                  />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       ))
     }

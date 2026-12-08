@@ -3,6 +3,7 @@ import Header from "@components/Header.astro";
 import { Font } from "astro:assets";
 import { SITE_CONFIG } from "@config";
 import Footer from "@components/Footer.astro";
+import { jsonLdGraph } from "../lib/profile";
 
 const {
   title,
@@ -16,7 +17,8 @@ const {
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
 } = SITE_CONFIG;
 
-const ogImgUrl = canonicalURL + socialImage;
+const ogImgUrl = canonicalURL.replace(/\/$/, "") + socialImage;
+const ogAlt = `${author}, Tech Lead: portfolio`;
 ---
 
 <!doctype html>
@@ -27,24 +29,44 @@ const ogImgUrl = canonicalURL + socialImage;
     <meta name="description" content={description} />
     <meta name="author" content={author} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#121110" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      // Apply saved/system theme before first paint to avoid a flash
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
+        document.documentElement.classList.add("js");
+      })();
+    </script>
     
     <!-- Favicon -->
-    <link rel="icon" href="/arghya-small.jpg" />
+    <link rel="icon" type="image/png" href="/favicon-rounded.png" />
     <link rel="apple-touch-icon" href="/arghya-small.jpg" />
-    <link rel="shortcut icon" href="/arghya-small.jpg" />
+    <link rel="shortcut icon" type="image/png" href="/favicon-rounded.png" />
     <link rel="manifest" href="/manifest.json" />
     
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
+
+    <!-- Crawling and discovery: humans, search engines and AI agents -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/plain" title="Full profile for LLMs (Markdown)" href="/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="JSON Resume" href="/resume.json" />
+    {socialLinks.map(({ href }) => <link rel="me" href={href.startsWith("http") ? href : `https://${href}`} />)}
     
     <!-- Title -->
     <title>{title}</title>
 
     <!-- Fonts -->
-    <Font cssVariable="--font-gabarito" preload />
-    <Font cssVariable="--font-be-vietnam-pro" preload />
+    <Font cssVariable="--font-geist-mono" preload />
+    <Font cssVariable="--font-geist" preload />
     
     <!-- Primary Meta Tags -->
     <meta name="description" content={description} />
@@ -57,10 +79,16 @@ const ogImgUrl = canonicalURL + socialImage;
 
     <!-- Facebook Meta Tags -->
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Arghyadeep" />
+    <meta property="profile:last_name" content="Majumder" />
+    <meta property="profile:username" content="argodeep" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImgUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:site_name" content="Arghyadeep Majumder" />
     <meta property="og:locale" content="en_US" />
 
@@ -69,35 +97,49 @@ const ogImgUrl = canonicalURL + socialImage;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImgUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    <meta name="twitter:site" content="@argodeep" />
     <meta name="twitter:creator" content="@argodeep" />
 
-    <!-- Schema.org JSON-LD Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": canonicalURL,
-      "name": "Arghyadeep Majumder",
-      "jobTitle": "Senior Software Engineer",
-      "description": description,
-      "image": ogImgUrl,
-      "url": canonicalURL,
-      "sameAs": [
-        "https://x.com/argodeep",
-        "https://github.com/argodeep",
-        "https://linkedin.com/in/argodeep"
-      ],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Self-employed"
-      },
-      "knowsAbout": ["System Design", "Full-Stack Development", "Microservices", "React", "React Native", "TypeScript"]
-    })} />
+    <!-- Schema.org JSON-LD: Person + WebSite + ProfilePage, generated from the same config as the page -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph())} />
   </head>
-  <body class="bg-black font-sans">
+  <body class="bg-black font-sans text-white antialiased">
     <Header siteLogo={siteLogo} navLinks={navLinks} />
-    <main class="mx-auto max-w-3xl px-5">
+    <main class="mx-auto max-w-[1200px] px-5 md:px-8">
       <slot />
     </main>
     <Footer author={author} socialLinks={socialLinks} />
-  </body>
+    <script>
+    // Feeds the page-wide pointer spotlight (see body::after in global.css)
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let raf = 0;
+      addEventListener(
+        "pointermove",
+        (e) => {
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(() => {
+            const root = document.documentElement.style;
+            root.setProperty("--mx", `${e.clientX}px`);
+            root.setProperty("--my", `${e.clientY}px`);
+          });
+        },
+        { passive: true },
+      );
+    }
+    </script>
+    <script>
+    const revealer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            revealer.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealer.observe(el));
+  </script>
+</body>
 </html>

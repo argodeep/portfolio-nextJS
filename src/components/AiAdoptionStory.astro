@@ -1,43 +1,240 @@
 ---
 import Section from "./Section.astro";
+import AiLogo from "./AiLogo.astro";
+import AiIcon from "./AiIcon.astro";
 import type { AiAdoptionStoryProps } from "@types";
 
 type Props = AiAdoptionStoryProps;
 
-const { title, subtitle, description, metrics, details } = Astro.props;
+const {
+  title,
+  eyebrow,
+  headline,
+  highlight,
+  paragraphs,
+  tools,
+  toolStats,
+  efficiency,
+  principles,
+  details,
+} = Astro.props;
+
+const names: Record<string, string> = { claude: "Claude Code", cursor: "Cursor", grok: "Grok" };
+const fmt = (n: number) => n.toLocaleString("en-US");
 ---
 
 <Section text={title} href="ai-adoption">
-  <div class="space-y-8">
-    {subtitle && (
-      <p class="text-lg font-medium text-primary">{subtitle}</p>
-    )}
-    
-    <p class="whitespace-pre-wrap text-base text-neutral leading-relaxed md:text-lg">
-      {description}
-    </p>
-
-    <div class="overflow-x-auto">
-      <table class="w-full">
-        <tbody>
-          {
-            metrics.map(({ label, value }) => (
-              <tr class="border-b border-neutral/20">
-                <td class="py-4 pr-6 text-base font-medium text-neutral">
-                  {label}
-                </td>
-                <td class="py-4 text-right text-2xl font-bold text-primary">
-                  {value}
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+  <div class="ai-story space-y-14 md:space-y-20">
+    {/* Hero card: keeps its own colourful aurora, independent of the site's monochrome palette */}
+    <div class="ai-hero relative overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
+      <div class="ai-aurora" aria-hidden="true"></div>
+      <p class="relative mb-4 font-mono text-xs uppercase tracking-widest text-neutral">{eyebrow}</p>
+      <h3 class="relative max-w-[26ch] font-sans text-3xl font-semibold leading-[1.1] tracking-tighter text-white md:text-5xl">
+        {headline}
+      </h3>
+      <p class="relative mt-7 inline-flex items-start gap-3 rounded-2xl border border-line bg-black/10 px-4 py-3 text-sm font-medium text-white">
+        <span class="ai-pulse mt-1.5" aria-hidden="true"></span>
+        {highlight}
+      </p>
     </div>
 
-    <p class="text-base text-neutral leading-relaxed italic">
+    {/* Story + stack */}
+    <div class="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <div class="max-w-[58ch] space-y-5">
+        {paragraphs.map((p) => <p class="text-base leading-relaxed text-neutral md:text-lg">{p}</p>)}
+      </div>
+
+      <div class="ai-stack relative self-start overflow-hidden lg:sticky lg:top-28 rounded-3xl border border-line p-5 md:p-6">
+        <div class="ai-stack-grid" aria-hidden="true"></div>
+        <div class="ai-stack-glow" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <p class="mb-4 font-mono text-xs uppercase tracking-widest text-neutral">The stack</p>
+          <div class="space-y-3">
+            {
+              tools.map(({ id, name, role, href }) => (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ai-tool group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-line p-4"
+                >
+                  <span class="ai-tool-badge flex size-12 shrink-0 items-center justify-center rounded-xl border border-line bg-black/20">
+                    <AiLogo name={id} class="size-6" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block font-sans text-lg font-semibold tracking-tighter text-white">{name}</span>
+                    <span class="mt-0.5 block text-sm leading-snug text-neutral">{role}</span>
+                  </span>
+                  <span
+                    class="font-mono text-sm text-neutral transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
+                    aria-hidden="true">↗</span
+                  >
+                  <span class="sr-only">Visit {name} (opens in a new tab)</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Numbers */}
+    <div class="space-y-10">
+      {
+        toolStats.map(({ tool, href, stats }) => (
+          <div>
+            <div class="mb-4 flex items-center justify-between border-b border-line pb-3">
+              <p class="flex items-center gap-2.5 font-mono text-xs uppercase tracking-widest text-neutral">
+                <AiLogo name={tool} class="size-4" />
+                {names[tool]}
+              </p>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-neutral underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                Visit ↗
+              </a>
+            </div>
+            <div class={`grid grid-cols-2 gap-4 [&>*:last-child:nth-child(odd)]:col-span-2 ${stats.length === 3 ? "md:grid-cols-3 md:[&>*:last-child:nth-child(odd)]:col-span-1" : ""} ${stats.length === 4 ? "md:grid-cols-4" : ""}`}>
+              {stats.map(({ label, value, suffix, icon }) => (
+                <div class="ai-stat rounded-2xl border border-line bg-surface p-5 md:p-6">
+                  <span class="mb-5 flex size-9 items-center justify-center rounded-lg border border-line text-neutral">
+                    <AiIcon name={icon} class="size-[18px]" />
+                  </span>
+                  <p class="font-mono text-3xl font-semibold tracking-tighter text-white md:text-4xl">
+                    <span data-ai-count={value}>{fmt(value)}</span>
+                    {suffix}
+                  </p>
+                  <p class="mt-2 text-sm text-neutral">{label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    {/* Efficiency */}
+    <div class="rounded-3xl border border-line bg-surface p-6 md:p-8">
+      <h3 class="mb-8 flex items-center gap-3 font-sans text-xl font-semibold tracking-tighter text-white md:text-2xl">
+        <span class="flex size-9 items-center justify-center rounded-lg border border-line text-neutral">
+          <AiIcon name="gauge" class="size-[18px]" />
+        </span>
+        {efficiency.title}
+      </h3>
+      <div class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div class="space-y-5">
+          <div>
+            <div class="mb-2 flex items-baseline justify-between font-mono text-sm">
+              <span class="text-neutral">Before</span>
+              <span class="text-white">{efficiency.tokensBefore}</span>
+            </div>
+            <div class="h-3 overflow-hidden rounded-full bg-black/30">
+              <div class="ai-bar ai-bar-before h-full w-full rounded-full"></div>
+            </div>
+          </div>
+          <div>
+            <div class="mb-2 flex items-baseline justify-between font-mono text-sm">
+              <span class="text-neutral">Now</span>
+              <span class="text-white">{efficiency.tokensAfter}</span>
+            </div>
+            <div class="h-3 overflow-hidden rounded-full bg-black/30">
+              <div class="ai-bar ai-bar-after h-full rounded-full" style="width: 18%"></div>
+            </div>
+          </div>
+          <p class="text-sm text-neutral">{efficiency.tokensNote}</p>
+        </div>
+
+        <div class="flex flex-col items-center gap-3">
+          <div class="ai-ring" style={`--target:${efficiency.cachePercent}`}>
+            <div class="ai-ring-inner">
+              <span class="font-mono text-2xl font-semibold text-white">
+                <span data-ai-count={efficiency.cachePercent} data-ai-decimals="1">
+                  {efficiency.cachePercent.toFixed(1)}
+                </span>%
+              </span>
+            </div>
+          </div>
+          <p class="flex max-w-[11rem] items-center justify-center gap-2 text-center text-sm text-neutral">
+            <AiIcon name="database" class="size-4 shrink-0" />
+            {efficiency.cacheNote}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {/* Principles */}
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        principles.map(({ title, body, icon }) => (
+          <div class="ai-stat rounded-2xl border border-line bg-surface p-6 md:p-7">
+            <span class="mb-5 flex size-10 items-center justify-center rounded-lg border border-line text-white">
+              <AiIcon name={icon} class="size-5" />
+            </span>
+            <h4 class="font-sans text-lg font-semibold tracking-tighter text-white">{title}</h4>
+            <p class="mt-2 text-sm leading-relaxed text-neutral">{body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="max-w-[720px] border-l border-line pl-5 text-base italic leading-relaxed text-neutral">
       {details}
     </p>
   </div>
 </Section>
+
+<script>
+  // Cursor-tracking glow for the stack stage; CSS drift is the fallback (touch, reduced motion).
+  const stage = document.querySelector<HTMLElement>(".ai-stack");
+  if (stage && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty("--gx", `${e.clientX - r.left}px`);
+      stage.style.setProperty("--gy", `${e.clientY - r.top}px`);
+      stage.classList.add("is-tracking");
+    });
+    stage.addEventListener("pointerleave", () => stage.classList.remove("is-tracking"));
+  }
+</script>
+
+<script>
+  // Count-up for [data-ai-count]; the server-rendered value is the no-JS fallback.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll<HTMLElement>(".ai-story [data-ai-count]");
+
+  const format = (n: number, d: number) =>
+    n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  const run = (el: HTMLElement) => {
+    const target = Number(el.dataset.aiCount);
+    const d = Number(el.dataset.aiDecimals ?? 0);
+    const start = performance.now();
+    const dur = 1400;
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / dur, 1);
+      el.textContent = format(target * (1 - Math.pow(1 - t, 3)), d);
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (!reduce) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            run(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.4 },
+    );
+    els.forEach((el) => {
+      el.textContent = format(0, Number(el.dataset.aiDecimals ?? 0));
+      io.observe(el);
+    });
+  }
+</script>
