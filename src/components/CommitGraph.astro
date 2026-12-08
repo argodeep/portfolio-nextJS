@@ -3,7 +3,7 @@ import Section from "./Section.astro";
 import CommitCalendar from "./CommitCalendar.astro";
 import { getContributions } from "../lib/contributions";
 
-const { personal, work } = await getContributions();
+const { personal, work, workIsLive } = await getContributions();
 
 // One calendar: daily counts from both accounts added together.
 const byDate = new Map<string, number>();
@@ -14,6 +14,8 @@ const days = [...byDate].map(([date, count]) => ({ date, count })).sort((a, b) =
 {
   days.length > 0 && (
     <Section text="Shipping Rhythm" href="commits">
+      {/* Build-time marker: says whether the second calendar was refreshed or read from the saved copy. */}
+      <span hidden data-calendar={workIsLive ? "live" : "snapshot"} />
       <CommitCalendar
         title="GitHub activity, last 12 months"
         days={days}

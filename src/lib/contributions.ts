@@ -37,13 +37,16 @@ async function fetchAccount(user: string): Promise<Day[]> {
 
 export type Contributions = { personal: Day[]; work: Day[] };
 
-export async function getContributions(): Promise<Contributions> {
+export async function getContributions(): Promise<Contributions & { workIsLive: boolean }> {
   const saved = snapshot as Contributions;
   const byDate = (a: Day, b: Day) => a.date.localeCompare(b.date);
+  let workIsLive = false;
   const load = async (user: string | undefined, fallback: Day[]) => {
     if (!user) return fallback;
     try {
-      return (await fetchAccount(user)).sort(byDate);
+      const days = (await fetchAccount(user)).sort(byDate);
+      if (user === WORK_ACCOUNT) workIsLive = true;
+      return days;
     } catch {
       return fallback;
     }
@@ -52,5 +55,5 @@ export async function getContributions(): Promise<Contributions> {
     load(PERSONAL_ACCOUNT, saved.personal),
     load(WORK_ACCOUNT, saved.work),
   ]);
-  return { personal, work };
+  return { personal, work, workIsLive };
 }
