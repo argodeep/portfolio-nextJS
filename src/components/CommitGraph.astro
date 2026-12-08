@@ -1,0 +1,37 @@
+---
+import Section from "./Section.astro";
+import CommitCalendar from "./CommitCalendar.astro";
+import { getContributions } from "../lib/contributions";
+
+const { personal, work } = await getContributions();
+const total = [...personal, ...work].reduce((sum, d) => sum + d.count, 0);
+---
+
+{
+  total > 0 && (
+    <Section text="Shipping Rhythm" href="commits">
+      <p class="mb-6 text-sm text-neutral">
+        <span class="mr-2 font-mono text-3xl font-semibold tracking-tighter text-white">{total.toLocaleString("en-US")}</span>
+        GitHub contributions in the last year
+      </p>
+      <div class="space-y-4">
+        <CommitCalendar title="Work" days={work} />
+        <CommitCalendar
+          title="Personal and open source"
+          days={personal}
+          link={{ text: "github.com/argodeep", href: "https://github.com/argodeep" }}
+        />
+      </div>
+      <p class="mt-4 flex items-center justify-end gap-1.5 font-mono text-xs text-neutral" aria-hidden="true">
+        Less
+        {[0, 1, 2, 3, 4].map((l) => <span class="commit-day size-3" data-level={l} />)}
+        More
+      </p>
+    </Section>
+  )
+}
+
+<script>
+  // On narrow screens start at the most recent weeks.
+  document.querySelectorAll(".commit-scroll").forEach((el) => (el.scrollLeft = el.scrollWidth));
+</script>
