@@ -1,26 +1,24 @@
 ---
 import Section from "./Section.astro";
 import CommitCalendar from "./CommitCalendar.astro";
-import { getContributions } from "../lib/contributions";
+import CommitGraphLive from "./CommitGraphLive.astro";
+import { getSnapshotDays } from "../lib/contributions";
 
-const { personal, work, workIsLive } = await getContributions();
-
-// One calendar: daily counts from both accounts added together.
-const byDate = new Map<string, number>();
-for (const { date, count } of [...work, ...personal]) byDate.set(date, (byDate.get(date) ?? 0) + count);
-const days = [...byDate].map(([date, count]) => ({ date, count })).sort((a, b) => a.date.localeCompare(b.date));
+const fallbackDays = getSnapshotDays();
 ---
 
 {
-  days.length > 0 && (
+  fallbackDays.length > 0 && (
     <Section text="Shipping Rhythm" href="commits">
-      {/* Build-time marker: says whether the second calendar was refreshed or read from the saved copy. */}
-      <span hidden data-calendar={workIsLive ? "live" : "snapshot"} />
-      <CommitCalendar
-        title="GitHub activity, last 12 months"
-        days={days}
-        link={{ text: "github.com/argodeep", href: "https://github.com/argodeep" }}
-      />
+      <CommitGraphLive server:defer>
+        <div slot="fallback" data-calendar="fallback">
+          <CommitCalendar
+            title="GitHub activity, last 12 months"
+            days={fallbackDays}
+            link={{ text: "github.com/argodeep", href: "https://github.com/argodeep" }}
+          />
+        </div>
+      </CommitGraphLive>
       <p class="mt-4 flex items-center justify-end gap-1.5 font-mono text-xs text-neutral" aria-hidden="true">
         Less
         {[0, 1, 2, 3, 4].map((l) => <span class="commit-day size-3" data-level={l} />)}

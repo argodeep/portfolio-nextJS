@@ -1,11 +1,21 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import { fontProviders } from "astro/config";
+import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.arghyadeep.com",
+  adapter: vercel(),
+  env: {
+    schema: {
+      GITHUB_WORK_ACCOUNT: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+    },
+  },
   fonts: [
     {
       provider: fontProviders.fontsource(),

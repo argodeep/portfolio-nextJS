@@ -1,0 +1,34 @@
+---
+import CommitCalendar from "./CommitCalendar.astro";
+import { getContributions, mergeDays } from "../lib/contributions";
+
+const { personal, work, personalIsLive, workIsLive, isLive } = await getContributions();
+const days = mergeDays(personal, work);
+const status = isLive ? "live" : personalIsLive || workIsLive ? "partial" : "snapshot";
+
+// Cache live responses briefly on the CDN so visitors get fresh counts without hammering GitHub.
+if (isLive) {
+  Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=120, stale-while-revalidate=600");
+} else {
+  Astro.response.headers.set("Cache-Control", "no-store");
+}
+---
+
+<div
+  data-calendar={status}
+  data-personal={personalIsLive ? "live" : "snapshot"}
+  data-work={workIsLive ? "live" : "snapshot"}
+>
+  <CommitCalendar
+    title="GitHub activity, last 12 months"
+    days={days}
+    live={isLive}
+    link={{ text: "github.com/argodeep", href: "https://github.com/argodeep" }}
+  />
+</div>
+<script is:inline>
+  // On narrow screens start at the most recent weeks once the live calendar swaps in.
+  document.querySelectorAll(".commit-scroll").forEach(function (el) {
+    el.scrollLeft = el.scrollWidth;
+  });
+</script>

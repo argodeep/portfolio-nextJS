@@ -1,20 +1,52 @@
+import { getSecret } from "astro:env/server";
 import snapshot from "./contributions-snapshot.json";
 
 /**
- * GitHub contribution calendar, read at build time from the public profile pages.
+ * GitHub contribution calendar, fetched on the server from the public profile pages.
  * Only daily counts are used: no repository names, commit messages or account names reach the page.
  * If GitHub can't be reached (or changes its markup), the committed snapshot is used instead.
  */
 const PERSONAL_ACCOUNT = "argodeep";
-// The work account is private: its name is never committed. Set GITHUB_WORK_ACCOUNT in .env (local)
-// or in the host's environment variables to keep that calendar fresh; otherwise the snapshot is used.
-const WORK_ACCOUNT: string | undefined = import.meta.env.GITHUB_WORK_ACCOUNT ?? process.env.GITHUB_WORK_ACCOUNT;
+// The work account is private: its name is never committed or bundled. Set GITHUB_WORK_ACCOUNT in
+// .env (local) or in the host's environment variables. `getSecret` reads it at runtime on the server
+// (and from `.env` in `astro dev`) without Vite inlining it into build artifacts.
+const getWorkAccount = (): string | undefined =>
+  getSecret("GITHUB_WORK_ACCOUNT")?.trim() || process.env.GITHUB_WORK_ACCOUNT?.trim() || undefined;
+
+const CACHE_TTL_MS = 60_000; // 1 minute in-memory cache on warm server instances
 
 export type Day = { date: string; count: number };
+export type Contributions = { personal: Day[]; work: Day[] };
+export type ContributionsResult = Contributions & {
+  personalIsLive: boolean;
+  workIsLive: boolean;
+  isLive: boolean;
+};
+
+const byDate = (a: Day, b: Day) => a.date.localeCompare(b.date);
+
+/** Combine daily counts from both accounts into a single sorted calendar. */
+export function mergeDays(personal: Day[], work: Day[]): Day[] {
+  const byDay = new Map<string, number>();
+  for (const { date, count } of [...work, ...personal]) {
+    byDay.set(date, (byDay.get(date) ?? 0) + count);
+  }
+  return [...byDay].map(([date, count]) => ({ date, count })).sort(byDate);
+}
+
+/** Merged committed snapshot, used as the instant fallback before the server island hydrates. */
+export function getSnapshotDays(): Day[] {
+  const saved = snapshot as Contributions;
+  return mergeDays(saved.personal, saved.work);
+}
 
 async function fetchAccount(user: string): Promise<Day[]> {
-  const res = await fetch(`https://github.com/users/${user}/contributions`, {
-    headers: { "X-Requested-With": "XMLHttpRequest" },
+  const res = await fetch(`https://github.com/users/${encodeURIComponent(user)}/contributions`, {
+    headers: {
+      "X-Requested-With": "XMLHttpRequest",
+      Accept: "text/html",
+    },
+    cache: "no-store",
     signal: AbortSignal.timeout(6000),
   });
   if (!res.ok) throw new Error(`GitHub ${res.status}`);
@@ -32,28 +64,54 @@ async function fetchAccount(user: string): Promise<Day[]> {
     if (date && id) days.push({ date, count: counts.get(id) ?? 0 });
   }
   if (days.length < 300) throw new Error("Unexpected GitHub markup");
-  return days;
+  return days.sort(byDate);
 }
 
-export type Contributions = { personal: Day[]; work: Day[] };
+let cached: { at: number; value: ContributionsResult } | null = null;
+let inflight: Promise<ContributionsResult> | null = null;
 
-export async function getContributions(): Promise<Contributions & { workIsLive: boolean }> {
+async function fetchFreshContributions(): Promise<ContributionsResult> {
   const saved = snapshot as Contributions;
-  const byDate = (a: Day, b: Day) => a.date.localeCompare(b.date);
-  let workIsLive = false;
+  const workAccount = getWorkAccount();
+
   const load = async (user: string | undefined, fallback: Day[]) => {
-    if (!user) return fallback;
+    if (!user) return { days: fallback, live: false };
     try {
-      const days = (await fetchAccount(user)).sort(byDate);
-      if (user === WORK_ACCOUNT) workIsLive = true;
-      return days;
+      const days = await fetchAccount(user);
+      return { days, live: true };
     } catch {
-      return fallback;
+      return { days: fallback, live: false };
     }
   };
-  const [personal, work] = await Promise.all([
+
+  const [personalResult, workResult] = await Promise.all([
     load(PERSONAL_ACCOUNT, saved.personal),
-    load(WORK_ACCOUNT, saved.work),
+    load(workAccount, saved.work),
   ]);
-  return { personal, work, workIsLive };
+
+  const result: ContributionsResult = {
+    personal: personalResult.days,
+    work: workResult.days,
+    personalIsLive: personalResult.live,
+    workIsLive: workResult.live,
+    isLive: personalResult.live && workResult.live,
+  };
+
+  // Only cache when both accounts resolved live; partial/fallback results retry on the next request.
+  if (result.isLive) {
+    cached = { at: Date.now(), value: result };
+  }
+  return result;
+}
+
+export async function getContributions(): Promise<ContributionsResult> {
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
+    return cached.value;
+  }
+  if (!inflight) {
+    inflight = fetchFreshContributions().finally(() => {
+      inflight = null;
+    });
+  }
+  return inflight;
 }
