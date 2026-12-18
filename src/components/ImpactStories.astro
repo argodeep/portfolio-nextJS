@@ -15,7 +15,7 @@ const { stories } = Astro.props;
       stories.map(({ number, title, metric, description }) => (
         <article class="impact-card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-6">
           <div class="flex items-start justify-between gap-4">
-            <p class="bg-gradient-to-r from-[var(--aurora-1)] to-[var(--aurora-2)] bg-clip-text font-mono text-3xl font-semibold tracking-tighter text-transparent md:text-4xl">
+            <p class="text-gradient font-mono text-3xl font-semibold tracking-tighter md:text-4xl">
               {metric.value}
             </p>
             <span class="font-mono text-xs text-neutral">{number}</span>
