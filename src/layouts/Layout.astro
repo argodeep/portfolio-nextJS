@@ -111,8 +111,11 @@ const ogAlt = `${author}, Tech Lead: portfolio`;
     </main>
     <Footer author={author} socialLinks={socialLinks} />
     <script>
-    // Feeds the page-wide pointer spotlight (see body::after in global.css)
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Feeds the page-wide pointer spotlight (see body::after in global.css) on fine-pointer devices only
+    if (
+      matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       let raf = 0;
       addEventListener(
         "pointermove",

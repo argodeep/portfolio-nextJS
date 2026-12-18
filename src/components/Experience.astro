@@ -113,8 +113,10 @@ const yearOf = (date: string) => date.match(/\d{4}/)?.[0] ?? date;
       const progress = Math.min(Math.max((focus - rect.top) / rect.height, 0), 1);
       timeline.style.setProperty("--progress", `${progress * 100}%`);
       if (desktop.matches && length) fill.style.strokeDashoffset = `${length * (1 - progress)}`;
-      items.forEach((item) => {
-        item.classList.toggle("is-active", item.getBoundingClientRect().top < focus);
+      // Batch DOM reads before writes to avoid forced synchronous layout during scroll.
+      const active = items.map((item) => item.getBoundingClientRect().top < focus);
+      items.forEach((item, i) => {
+        item.classList.toggle("is-active", active[i]);
       });
     };
 

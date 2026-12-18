@@ -9,7 +9,7 @@ const { siteLogo, navLinks } = Astro.props;
 ---
 
 <header
-  class="sticky top-0 z-50 w-full animate-slide-in border-b border-line/60 bg-black/70 backdrop-blur-md"
+  class="site-header sticky top-0 z-50 w-full border-b border-line/60 bg-black/95"
 >
   <div class="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-4 md:px-8">
   <a href="/" aria-label="Home link">
@@ -130,8 +130,14 @@ const { siteLogo, navLinks } = Astro.props;
 </script>
 
 <style>
-  header {
-    animation-timeline: scroll();
-    animation-range: 0 650px;
+  @media (hover: hover) and (pointer: fine) {
+    .site-header {
+      background-color: color-mix(in srgb, var(--c-bg) 70%, transparent);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      animation: var(--animate-slide-in);
+      animation-timeline: scroll();
+      animation-range: 0 650px;
+    }
   }
 </style>

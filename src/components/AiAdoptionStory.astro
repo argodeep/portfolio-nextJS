@@ -187,9 +187,13 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 </Section>
 
 <script>
-  // Cursor-tracking glow for the stack stage; CSS drift is the fallback (touch, reduced motion).
+  // Cursor-tracking glow for the stack stage (desktop fine pointers only).
   const stage = document.querySelector<HTMLElement>(".ai-stack");
-  if (stage && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    stage &&
+    matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
     stage.addEventListener("pointermove", (e) => {
       const r = stage.getBoundingClientRect();
       stage.style.setProperty("--gx", `${e.clientX - r.left}px`);
