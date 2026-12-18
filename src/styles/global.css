@@ -627,3 +627,36 @@ main .ai-stack .ai-tool {
 :root[data-theme="light"] main .ai-stack .ai-tool {
   background: var(--glass-grain), color-mix(in srgb, color-mix(in srgb, #fff 55%, var(--c-surface)) 86%, transparent);
 }
+
+/* Stacked Act cards */
+.acts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.act-icon {
+  background: color-mix(in srgb, var(--c-fg) 6%, transparent);
+}
+@media (min-width: 640px) and (min-height: 600px) {
+  .acts-stack {
+    gap: 2.5rem;
+  }
+  .acts-stack > .act-card {
+    /* 0-based index fallback from inline --i custom property */
+    --idx: var(--i, 0);
+    position: sticky;
+    top: calc(5.75rem + var(--idx) * 4.5rem);
+    z-index: calc(var(--idx) + 1);
+    background: var(--glass-grain), color-mix(in srgb, var(--c-surface) 96%, transparent);
+    box-shadow: 0 -14px 36px -22px color-mix(in srgb, #000 72%, transparent);
+  }
+  :root[data-theme="light"] .acts-stack > .act-card {
+    background: var(--glass-grain), color-mix(in srgb, color-mix(in srgb, #fff 60%, var(--c-surface)) 96%, transparent);
+    box-shadow: 0 -14px 36px -22px color-mix(in srgb, #000 18%, transparent);
+  }
+  @supports (top: calc(sibling-index() * 1px)) {
+    .acts-stack > .act-card {
+      --idx: calc(sibling-index() - 1);
+    }
+  }
+}

@@ -155,6 +155,7 @@ export interface ActProps {
   label: string;
   title: string;
   tagline: string;
+  icon?: "wrench" | "layers" | "compass";
   work: string;
   lesson: string;
   setsUp: string;
